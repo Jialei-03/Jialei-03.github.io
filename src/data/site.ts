@@ -17,17 +17,17 @@ export const profile = {
   avatarSmall: "/assets/github-avatar-small.webp",
   bio: {
     en: [
-      ["I am a master's student at the School of Artificial Intelligence and Data Science, ", { text: "University of Science and Technology of China", href: "https://sai.ustc.edu.cn/" }, ", in the LDS Lab. From September 2025 to October 2026 I was a research intern at ", { text: "Upwork", href: "#experience-upwork" }, ". I work on AI agents and large language models: long-term memory for agents, whether coding agents can clarify what clients actually want, and how research agents can keep their direction over long tasks."],
-      ["Before agents, I worked on generative recommendation. I also build open-source tools for research, including ", { text: "Open-Research-Agent", href: "#project-open-research-agent" }, "."],
+      ["I am a master's student at the School of Artificial Intelligence and Data Science, ", { text: "University of Science and Technology of China", href: "https://sai.ustc.edu.cn/" }, ", in the LDS Lab. From September 2025 to October 2026 I was a research intern at ", { text: "Upwork", href: "#experience-upwork" }, ". I work on AI agents and large language models: long-term memory for agents, and whether coding agents can clarify what clients actually want."],
+      ["Before agents, I worked on generative recommendation. I am now building ", { text: "Pockie", href: "#project-pockie" }, ", a local-first personal agent built on MESA memory."],
     ],
     zh: [
-      ["我是", { text: "中国科学技术大学", href: "https://sai.ustc.edu.cn/" }, "人工智能与数据科学学院 LDS 实验室的硕士生，2025 年 9 月至 2026 年 10 月在 ", { text: "Upwork", href: "#experience-upwork" }, " 担任研究实习生。我研究智能体与大语言模型：智能体的长期记忆，编码智能体能否问清客户真正的需求，以及科研智能体如何在长程任务中不偏离方向。"],
-      ["在此之前，我从事生成式推荐研究。我也开发面向科研的开源工具，例如 ", { text: "Open-Research-Agent", href: "#project-open-research-agent" }, "。"],
+      ["我是", { text: "中国科学技术大学", href: "https://sai.ustc.edu.cn/" }, "人工智能与数据科学学院 LDS 实验室的硕士生，2025 年 9 月至 2026 年 10 月在 ", { text: "Upwork", href: "#experience-upwork" }, " 担任研究实习生。我研究智能体与大语言模型：智能体的长期记忆，以及编码智能体能否问清客户真正的需求。"],
+      ["在此之前，我从事生成式推荐研究。目前在开发 ", { text: "Pockie 啵奇", href: "#project-pockie" }, "，一个基于 MESA 记忆的本地优先个人智能体。"],
     ],
   } satisfies { en: Rich[]; zh: Rich[] },
   now: {
-    en: [{ text: "SWE-Clar", href: "#publication-swe-clar" }, " and ", { text: "MESA", href: "#publication-mesa" }, " (both co-first author) are under review at WWW 2027, and ", { text: "UniGRec", href: "#publication-unigrec" }, " at ICLR 2027. Looking for internships on agents and LLMs."],
-    zh: [{ text: "SWE-Clar", href: "#publication-swe-clar" }, " 与 ", { text: "MESA", href: "#publication-mesa" }, "（均为共同一作）在投 WWW 2027，", { text: "UniGRec", href: "#publication-unigrec" }, " 在投 ICLR 2027。正在寻找智能体与大语言模型方向的实习。"],
+    en: [{ text: "SWE-Clar", href: "#publication-swe-clar" }, " (co-first author) is under review at ICLR 2027, and ", { text: "MESA", href: "#publication-mesa" }, " (co-first author) and ", { text: "UniGRec", href: "#publication-unigrec" }, " at WWW 2027. Looking for internships on agents and LLMs."],
+    zh: [{ text: "SWE-Clar", href: "#publication-swe-clar" }, "（共同一作）在投 ICLR 2027，", { text: "MESA", href: "#publication-mesa" }, "（共同一作）与 ", { text: "UniGRec", href: "#publication-unigrec" }, " 在投 WWW 2027。正在寻找智能体与大语言模型方向的实习。"],
   } satisfies LocalizedRich,
   interests: [
     { en: "AI agents", zh: "智能体" },
@@ -102,15 +102,14 @@ export const experience: Experience[] = [
   },
 ]
 
-// Description and links verified against the public repository README.
-export const openResearchAgent = {
-  name: "Open-Research-Agent",
+// Description from the Pockie v0.3.0 product manual; the repository is private, the site is public.
+export const pockie = {
+  name: { en: "Pockie", zh: "Pockie 啵奇" },
   summary: {
-    en: "An open-source research agent, in development: a persistent research map keeps its direction and an independent advisor reviews each round. I am now studying which parts of its own history a long-horizon agent should see at each step.",
-    zh: "研发中的开源科研智能体：用持久化的研究地图约束方向，由独立的顾问审核每轮进展。目前在研究长程任务中，Agent 每一步应保留自己的哪些历史。",
+    en: "A local-first personal agent, in development. It gathers context from everyday chats, email, and the sessions of local agent harnesses such as Claude Code and Codex, files what happened into a MESA memory of matters where every line links back to what was said, and uses it to push your projects forward on its own, orchestrating those coding agents when work needs doing. A daily review deck surfaces only what needs your call, and friends' agents negotiate with each other under a three-level trust model.",
+    zh: "开发中的本地优先个人智能体。它从日常对话、邮箱以及本机 Claude Code、Codex 等 Agent harness 的会话中汇集上下文，沉淀为 MESA 事项记忆，每一句都能溯源到当时的原话；再据此主动推进项目进度，需要动手时调度这些编码代理分工协作。「今天」只推送需要你拍板的事，好友之间两只啵奇按三档信任代为协商约时间。",
   },
-  repository: "https://github.com/Jialei-03/open-research-agent",
-  reader: "https://papers.dougao.online",
+  site: "https://pockie.cn/",
 }
 
 type Product = {
@@ -154,20 +153,6 @@ export const products: Product[] = [
   },
 ]
 
-type ResearchProject = { id: string; title: Localized; summary: Localized }
-
-// Research in progress that has no paper yet; it moves to the publication list once submitted.
-export const researchProjects: ResearchProject[] = [
-  {
-    id: "contract-review",
-    title: { en: "Contract Review Agent", zh: "合同审查 Agent" },
-    summary: {
-      en: "Exploring how agents can review a contract on their own, finding and fixing the errors in it. A team project for a legal-AI competition.",
-      zh: "探索用 Agent 自动审查合同、发现并修正其中错误的方案。法律 AI 竞赛的团队项目。",
-    },
-  },
-]
-
 export type Publication = {
   id: string
   name: string
@@ -194,7 +179,7 @@ export const publications: Publication[] = [
     title: "SWE-Clar: Can Coding Agents Clarify Incomplete Client Requirements and Deliver Greenfield Software?",
     authors: ["Jialei Li", "Dingxian Wang", "Xiaoyan Zhao", "Yimeng Bai", "Xuanyi Zhu", "Yang Zhang", "Chao Yin", "Wentao Shi", "Ganesh Prabhu", "Karthik Gomadam Rajagopal", "Brett Levert", "Darvin Yi", "Andrew Rabinovich", "Zhao Chen"],
     authorship: "co-first",
-    venue: "WWW 2027",
+    venue: "ICLR 2027",
     year: "2026",
     type: "review",
     format: { en: "Under review", zh: "在投" },
@@ -232,7 +217,7 @@ export const publications: Publication[] = [
     title: "UniGRec: Unified Generative Recommendation with Soft Identifiers for End-to-End Optimization",
     authors: ["Jialei Li", "Yang Zhang", "Yimeng Bai", "Shuai Zhu", "Ziqi Xue", "Xiaoyan Zhao", "Dingxian Wang", "Frank Yang", "Andrew Rabinovich", "Xiangnan He"],
     authorship: "first",
-    venue: "ICLR 2027",
+    venue: "WWW 2027",
     year: "2026",
     type: "review",
     format: { en: "Under review", zh: "在投" },

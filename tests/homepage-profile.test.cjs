@@ -52,7 +52,7 @@ async function assertHealthy(page) {
   assert.equal(await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0)), true, 'All images load');
 }
 
-test('papers show where each one stands: two under review at WWW 2027, one at ICLR 2027, two published', async () => {
+test('papers show where each one stands: SWE-Clar under review at ICLR 2027, MESA and UniGRec at WWW 2027, two published', async () => {
   const page = await newPage();
   assert.equal(await page.title(), 'Jialei Li · Academic Homepage');
   assert.equal(await page.locator('#profile-name').textContent(), 'Jialei Li');
@@ -60,8 +60,8 @@ test('papers show where each one stands: two under review at WWW 2027, one at IC
   assert.equal(await page.locator('.paper-item').count(), 5);
   assert.deepEqual(await page.locator('.paper-item').evaluateAll(papers => papers.map(paper => paper.id)), ['publication-swe-clar', 'publication-mesa', 'publication-unigrec', 'publication-soda', 'publication-isccn']);
   const swe = page.locator('#publication-swe-clar');
-  assert.match(await swe.locator('.paper-venue').textContent(), /^WWW 2027\s*Under review\s*Co-first author$/);
-  assert.match(await page.locator('#publication-unigrec .paper-venue').textContent(), /^ICLR 2027\s*Under review\s*First author$/);
+  assert.match(await swe.locator('.paper-venue').textContent(), /^ICLR 2027\s*Under review\s*Co-first author$/);
+  assert.match(await page.locator('#publication-unigrec .paper-venue').textContent(), /^WWW 2027\s*Under review\s*First author$/);
   assert.equal(await swe.locator('.author-list strong').textContent(), 'Jialei Li');
   assert.equal(await swe.getByRole('link', { name: 'Paper', exact: true }).getAttribute('href'), 'https://arxiv.org/abs/2610.31854');
   assert.equal(await swe.getByRole('link', { name: 'PDF', exact: true }).getAttribute('href'), 'https://arxiv.org/pdf/2610.31854');
@@ -93,7 +93,7 @@ test('Chinese content and the language preference survive a reload', async () =>
   assert.match(await page.locator('#publication-soda').textContent(), /短篇论文/);
   assert.equal(await page.locator('#education-heading').textContent(), '教育');
   assert.match(await page.locator('#experience-upwork').textContent(), /研究实习生.*纳斯达克上市的全球自由职业平台/);
-  assert.match(await page.locator('#experience-upwork').textContent(), /SWE-Clar.*WWW 2027 在投.*共同一作/);
+  assert.match(await page.locator('#experience-upwork').textContent(), /SWE-Clar.*ICLR 2027 在投.*共同一作/);
   assert.match(await page.locator('#publication-mesa').textContent(), /长期记忆机制/);
   assert.equal(await page.getByRole('tab', { name: /在投/ }).count(), 1);
   assert.equal(await page.evaluate(() => localStorage.getItem('lang')), 'zh');
@@ -116,7 +116,7 @@ test('the Upwork internship lists its three papers, each linked to its entry wit
   assert.deepEqual(await upwork.locator('.output-name').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')])), [
     ['SWE-Clar', '#publication-swe-clar'], ['UniGRec', '#publication-unigrec'], ['SODA', '#publication-soda'],
   ]);
-  assert.match(await upwork.locator('li', { has: page.locator('.output-name', { hasText: 'SWE-Clar' }) }).textContent(), /WWW 2027 Under review\s*Co-first author/);
+  assert.match(await upwork.locator('li', { has: page.locator('.output-name', { hasText: 'SWE-Clar' }) }).textContent(), /ICLR 2027 Under review\s*Co-first author/);
   // An output link brings back its paper even when the current filter hides it.
   await page.getByRole('tab', { name: /Conference/ }).click();
   await upwork.getByRole('link', { name: 'UniGRec' }).click();
@@ -132,14 +132,13 @@ test('the Upwork internship lists its three papers, each linked to its entry wit
   await page.close();
 });
 
-test('projects link to the real repository, unreleased research has no links, and the nav reaches every section', async () => {
+test('the project links to its real site and the nav reaches every section', async () => {
   const page = await newPage();
-  const project = page.locator('#project-open-research-agent');
-  assert.equal(await project.getByRole('link', { name: 'Source code', exact: true }).getAttribute('href'), 'https://github.com/Jialei-03/open-research-agent');
-  assert.equal(await project.getByRole('link', { name: 'Paper reader', exact: true }).getAttribute('href'), 'https://papers.dougao.online');
-  assert.match(await project.locator('.project-kind').textContent(), /in development/);
-  assert.equal(await page.locator('.project-card.is-wip').count(), 1, 'MESA moved to the paper list; only the contract-review agent is in progress');
-  assert.equal(await page.locator('#research-contract-review').getByRole('link').count(), 0, 'Work in progress has no invented links');
+  const project = page.locator('#project-pockie');
+  assert.equal(await project.getByRole('link', { name: 'Website', exact: true }).getAttribute('href'), 'https://pockie.cn/');
+  assert.match(await project.locator('.project-kind').textContent(), /In development/);
+  assert.equal(await page.locator('.project-card').count(), 1, 'Pockie is the only project; Open-Research-Agent and the contract-review agent were removed');
+  assert.equal(await page.locator('#bio').getByRole('link', { name: 'Pockie', exact: true }).getAttribute('href'), '#project-pockie');
   assert.match(await page.locator('#education-lzu').textContent(), /ranked 1st of 37.*National Scholarship/);
   assert.match(await page.locator('.interest-tags').textContent(), /Agent-driven quant research/);
   for (const [name, id] of [['News', 'news'], ['Papers', 'publications'], ['Experience', 'experience'], ['Projects', 'projects'], ['Products', 'products'], ['Education', 'education'], ['About', 'about']]) {
@@ -264,7 +263,7 @@ test('the pre-rendered page includes identity, papers and contact without JavaSc
   const page = await newPage({ javaScriptEnabled: false });
   assert.equal(await page.locator('#profile-name').textContent(), 'Jialei Li');
   assert.equal(await page.locator('.paper-item').count(), 5);
-  assert.equal(await page.getByRole('heading', { name: 'Open-Research-Agent', exact: true }).count(), 1);
+  assert.equal(await page.getByRole('heading', { name: 'Pockie', exact: true }).count(), 1);
   assert.equal(await page.getByRole('heading', { name: /^SWE-Clar:/ }).count(), 1);
   assert.match(await page.locator('#experience-upwork').textContent(), /Research Intern/);
   assert.equal(await page.locator('.product-card').count(), 2);
