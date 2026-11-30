@@ -16,6 +16,8 @@ const tasks = [
   ["dougao-workbench.png", "dougao-workbench.webp", 960, 82],
   ["ora-reader.zh.png", "ora-reader.zh.webp", 960, 82],
   ["ora-reader.en.png", "ora-reader.en.webp", 960, 82],
+  // Pockie's memory page, from the v0.3.0 product manual (cropped to 16:10).
+  ["pockie-memory.png", "pockie-memory.webp", 960, 82],
 ]
 for (const [source, destination, width, quality] of tasks) {
   await sharp(fileURLToPath(new URL(`../assets/${source}`, import.meta.url)))

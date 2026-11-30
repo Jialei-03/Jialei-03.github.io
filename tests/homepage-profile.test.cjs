@@ -132,16 +132,18 @@ test('the Upwork internship lists its three papers, each linked to its entry wit
   await page.close();
 });
 
-test('the project links to its real site and the nav reaches every section', async () => {
+test('Pockie leads the products, the bio links to it, and the nav reaches every section', async () => {
   const page = await newPage();
-  const project = page.locator('#project-pockie');
-  assert.equal(await project.getByRole('link', { name: 'Website', exact: true }).getAttribute('href'), 'https://pockie.cn/');
-  assert.match(await project.locator('.project-kind').textContent(), /In development/);
-  assert.equal(await page.locator('.project-card').count(), 1, 'Pockie is the only project; Open-Research-Agent and the contract-review agent were removed');
-  assert.equal(await page.locator('#bio').getByRole('link', { name: 'Pockie', exact: true }).getAttribute('href'), '#project-pockie');
+  const pockie = page.locator('#product-pockie');
+  assert.equal(await page.locator('.product-card').first().getAttribute('id'), 'product-pockie');
+  assert.equal(await pockie.getByRole('link', { name: 'Website', exact: true }).getAttribute('href'), 'https://pockie.cn/');
+  assert.match(await pockie.locator('.project-kind').textContent(), /In development/);
+  assert.equal(await pockie.locator('img').getAttribute('src'), '/assets/pockie-memory.webp');
+  assert.equal(await page.locator('#projects').count(), 0, 'Open-Research-Agent and the contract-review agent were removed, so there is no projects section');
+  assert.equal(await page.locator('#bio').getByRole('link', { name: 'Pockie', exact: true }).getAttribute('href'), '#product-pockie');
   assert.match(await page.locator('#education-lzu').textContent(), /ranked 1st of 37.*National Scholarship/);
   assert.match(await page.locator('.interest-tags').textContent(), /Agent-driven quant research/);
-  for (const [name, id] of [['News', 'news'], ['Papers', 'publications'], ['Experience', 'experience'], ['Projects', 'projects'], ['Products', 'products'], ['Education', 'education'], ['About', 'about']]) {
+  for (const [name, id] of [['News', 'news'], ['Papers', 'publications'], ['Experience', 'experience'], ['Products', 'products'], ['Education', 'education'], ['About', 'about']]) {
     await page.getByRole('navigation').getByRole('link', { name, exact: true }).click();
     assert.equal(new URL(page.url()).hash, `#${id}`);
     // Sections near the end cannot scroll all the way up, so only require them to be on screen.
@@ -154,7 +156,7 @@ test('the project links to its real site and the nav reaches every section', asy
 
 test('products show a live screenshot, open the live site, and swap the reader screenshot with the language', async () => {
   const page = await newPage();
-  assert.equal(await page.locator('.product-card').count(), 2);
+  assert.equal(await page.locator('.product-card').count(), 3);
   const dougao = page.locator('#product-dougao');
   assert.equal(await dougao.getByRole('heading', { level: 3 }).textContent(), 'Dougao');
   assert.match(await dougao.textContent(), /a photo or an AI prompt/);
@@ -266,7 +268,7 @@ test('the pre-rendered page includes identity, papers and contact without JavaSc
   assert.equal(await page.getByRole('heading', { name: 'Pockie', exact: true }).count(), 1);
   assert.equal(await page.getByRole('heading', { name: /^SWE-Clar:/ }).count(), 1);
   assert.match(await page.locator('#experience-upwork').textContent(), /Research Intern/);
-  assert.equal(await page.locator('.product-card').count(), 2);
+  assert.equal(await page.locator('.product-card').count(), 3);
   assert.equal(await page.locator('[data-reveal="pending"]').count(), 0, 'Nothing is hidden waiting for scripts');
   assert.equal(await page.getByRole('heading', { name: /^MESA:/ }).count(), 1);
   assert.match(await page.locator('#publication-soda').textContent(), /RecSys 2026/);

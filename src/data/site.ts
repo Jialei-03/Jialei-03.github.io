@@ -18,11 +18,11 @@ export const profile = {
   bio: {
     en: [
       ["I am a master's student at the School of Artificial Intelligence and Data Science, ", { text: "University of Science and Technology of China", href: "https://sai.ustc.edu.cn/" }, ", in the LDS Lab. From September 2025 to October 2026 I was a research intern at ", { text: "Upwork", href: "#experience-upwork" }, ". I work on AI agents and large language models: long-term memory for agents, and whether coding agents can clarify what clients actually want."],
-      ["Before agents, I worked on generative recommendation. I am now building ", { text: "Pockie", href: "#project-pockie" }, ", a local-first personal agent built on MESA memory."],
+      ["Before agents, I worked on generative recommendation. I am now building ", { text: "Pockie", href: "#product-pockie" }, ", a local-first personal agent built on MESA memory."],
     ],
     zh: [
       ["我是", { text: "中国科学技术大学", href: "https://sai.ustc.edu.cn/" }, "人工智能与数据科学学院 LDS 实验室的硕士生，2025 年 9 月至 2026 年 10 月在 ", { text: "Upwork", href: "#experience-upwork" }, " 担任研究实习生。我研究智能体与大语言模型：智能体的长期记忆，以及编码智能体能否问清客户真正的需求。"],
-      ["在此之前，我从事生成式推荐研究。目前在开发 ", { text: "Pockie 啵奇", href: "#project-pockie" }, "，一个基于 MESA 记忆的本地优先个人智能体。"],
+      ["在此之前，我从事生成式推荐研究。目前在开发 ", { text: "Pockie 啵奇", href: "#product-pockie" }, "，一个基于 MESA 记忆的本地优先个人智能体。"],
     ],
   } satisfies { en: Rich[]; zh: Rich[] },
   now: {
@@ -102,16 +102,6 @@ export const experience: Experience[] = [
   },
 ]
 
-// Description from the Pockie v0.3.0 product manual; the repository is private, the site is public.
-export const pockie = {
-  name: { en: "Pockie", zh: "Pockie 啵奇" },
-  summary: {
-    en: "A local-first personal agent, in development. It gathers context from everyday chats, email, and the sessions of local agent harnesses such as Claude Code and Codex, files what happened into a MESA memory of matters where every line links back to what was said, and uses it to push your projects forward on its own, orchestrating those coding agents when work needs doing. A daily review deck surfaces only what needs your call, and friends' agents negotiate with each other under a three-level trust model.",
-    zh: "开发中的本地优先个人智能体。它从日常对话、邮箱以及本机 Claude Code、Codex 等 Agent harness 的会话中汇集上下文，沉淀为 MESA 事项记忆，每一句都能溯源到当时的原话；再据此主动推进项目进度，需要动手时调度这些编码代理分工协作。「今天」只推送需要你拍板的事，好友之间两只啵奇按三档信任代为协商约时间。",
-  },
-  site: "https://pockie.cn/",
-}
-
 type Product = {
   id: string
   name: Localized
@@ -119,13 +109,31 @@ type Product = {
   status: Localized
   href: string
   source?: string
+  // Label for the main link when the product is not open to everyone yet.
+  visit?: Localized
+  featured?: boolean
   image: Localized
   imageAlt: Localized
 }
 
-// Products that are live on the web. Screenshots: dougao.online's workbench (captured 2026.10)
-// and the reader images from the ORA repository docs.
+// Products with a site of their own. Screenshots: Pockie's memory page from its v0.3.0 product manual,
+// dougao.online's workbench (captured 2026.10) and the reader images from the ORA repository docs.
+// Pockie's description also comes from the manual; its repository is private.
 export const products: Product[] = [
+  {
+    id: "pockie",
+    name: { en: "Pockie", zh: "Pockie 啵奇" },
+  summary: {
+    en: "A local-first personal agent, in development. It gathers context from everyday chats, email, and the sessions of local agent harnesses such as Claude Code and Codex, files what happened into a MESA memory of matters where every line links back to what was said, and uses it to push your projects forward on its own, orchestrating those coding agents when work needs doing. A daily review deck surfaces only what needs your call, and friends' agents negotiate with each other under a three-level trust model.",
+    zh: "开发中的本地优先个人智能体。它从日常对话、邮箱以及本机 Claude Code、Codex 等 Agent harness 的会话中汇集上下文，沉淀为 MESA 事项记忆，每一句都能溯源到当时的原话；再据此主动推进项目进度，需要动手时调度这些编码代理分工协作。「今天」只推送需要你拍板的事，好友之间两只啵奇按三档信任代为协商约时间。",
+  },
+    status: { en: "In development", zh: "开发中" },
+    href: "https://pockie.cn/",
+    visit: { en: "Website", zh: "官网" },
+    featured: true,
+    image: { en: "/assets/pockie-memory.webp", zh: "/assets/pockie-memory.webp" },
+    imageAlt: { en: "Pockie's memory page: what Pockie knows about you, memories proposed from Claude Code and Codex sessions, and the matters in progress", zh: "Pockie 记忆页：啵奇眼中的你、来自 Claude Code 与 Codex 会话的待记住事项，以及进行中的事项" },
+  },
   {
     id: "dougao",
     name: { en: "Dougao", zh: "豆稿" },
